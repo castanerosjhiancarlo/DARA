@@ -1,0 +1,21 @@
+:root { --brand: #0b5d8a; --brand-dark: #08425f; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bg-brand { background: var(--brand) !important; }
+.text-brand { color: var(--brand); }
+.bg-orange { background: #fd7e14; color: #fff; }
+.btn-brand { background: var(--brand); color: #fff; border: 0; }
+.btn-brand:hover { background: var(--brand-dark); color: #fff; }
+.hero { background: linear-gradient(135deg, var(--brand-dark), var(--brand) 60%, #2a8bbf); position: relative; overflow: hidden; }
+.hero-icon { font-size: 14rem; opacity: .85; }
+.feature { border: 0; box-shadow: 0 4px 16px rgba(0,0,0,.08); transition: transform .2s; }
+.feature:hover { transform: translateY(-4px); }
+.step { width: 56px; height: 56px; line-height: 56px; margin: 0 auto; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 1.4rem; }
+.auth-bg { background: linear-gradient(135deg, #e3f1fa, #b9dcf0); }
+.auth-card { width: 100%; max-width: 420px; border: 0; border-radius: 16px; }
+.card-header { background: #fff; }
+.progress { background: #e9eef2; }
+.sidebar { width: 230px; min-height: calc(100vh - 56px); }
+.sidebar .nav-link { color: #333; border-radius: 8px; margin-bottom: 4px; }
+.sidebar .nav-link:hover { background: #e9f3f9; }
+.sidebar .nav-link.active { background: var(--brand); color: #fff; }
+main { min-width: 0; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood reports – DARA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <style>
+</style>
+</head>
+<body class="bg-light" data-page="reports">
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <nav class="navbar navbar-dark bg-brand sticky-top">
+    <div class="container-fluid px-3">
+      <button class="btn btn-sm btn-outline-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i class="bi bi-list"></i></button>
+      <a class="navbar-brand fw-bold ms-2 me-auto" href="../index.html"><i class="bi bi-water me-2"></i>DARA</a>
+      <span class="text-white small me-3 d-none d-md-inline" id="userName"></span>
+      <button id="logoutBtn" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Log out</button>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- ===== SIDEBAR MENU ===== -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white border-end" id="side">
+      <div class="p-3 nav flex-column">
+        <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a class="nav-link active" href="reports.html"><i class="bi bi-flag me-2"></i>Flood reports</a>
+        <a class="nav-link" href="areas.html"><i class="bi bi-geo-alt me-2"></i>Areas &amp; data</a>
+        <a class="nav-link" href="plan.html"><i class="bi bi-truck me-2"></i>Allocation plan</a>
+      </div>
+    </aside>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <main class="flex-grow-1 p-3 p-md-4">
+      <h3 class="mb-3">Flood reports</h3>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold">Log a new report</div>
+        <div class="card-body">
+          <form id="repForm" class="row g-2">
+            <div class="col-md-3"><label class="small">Area</label><select id="rArea" class="form-select" required></select></div>
+            <div class="col-md-2"><label class="small">Date</label><input type="date" id="rDate" class="form-control" required></div>
+            <div class="col-md-2"><label class="small">Severity</label>
+              <select id="rSev" class="form-select"><option>Minor</option><option>Moderate</option><option>Severe</option></select></div>
+            <div class="col-md-2"><label class="small">Water depth (cm)</label><input type="number" id="rDepth" class="form-control" min="0" value="20"></div>
+            <div class="col-md-3"><label class="small">Note</label><input id="rNote" class="form-control" maxlength="120" placeholder="e.g. road impassable"></div>
+            <div class="col-12"><button class="btn btn-brand"><i class="bi bi-plus-lg"></i> Add report</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+          <span class="fw-semibold">All reports</span>
+          <button id="clearRep" class="btn btn-sm btn-outline-danger">Clear all</button>
+        </div>
+        <div class="table-responsive"><table class="table align-middle mb-0">
+          <thead class="table-light"><tr><th>Date</th><th>Area</th><th>Severity</th><th>Depth</th><th>Note</th><th></th></tr></thead>
+          <tbody id="repBody"></tbody>
+        </table></div>
+        <div class="text-center text-muted py-4 d-none" id="noReports">No reports yet.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== ROW TEMPLATES (HTML blueprints that app.js copies and fills with numbers) ===== -->
+  <template id="tplRepRow"><tr>
+    <td data-f="date"></td><td data-f="area"></td><td><span data-f="sev"></span></td><td data-f="depth"></td><td data-f="note"></td>
+    <td><button class="btn btn-sm btn-outline-danger" data-del><i class="bi bi-trash"></i></button></td>
+  </tr></template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

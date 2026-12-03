@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allocation plan – DARA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+  <style>
+</style>
+</head>
+<body class="bg-light" data-page="plan">
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <nav class="navbar navbar-dark bg-brand sticky-top">
+    <div class="container-fluid px-3">
+      <button class="btn btn-sm btn-outline-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i class="bi bi-list"></i></button>
+      <a class="navbar-brand fw-bold ms-2 me-auto" href="../index.html"><i class="bi bi-water me-2"></i>DARA</a>
+      <span class="text-white small me-3 d-none d-md-inline" id="userName"></span>
+      <button id="logoutBtn" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Log out</button>
+    </div>
+  </nav>
+
+  <div class="d-flex">
+    <!-- ===== SIDEBAR MENU ===== -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white border-end" id="side">
+      <div class="p-3 nav flex-column">
+        <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a class="nav-link" href="reports.html"><i class="bi bi-flag me-2"></i>Flood reports</a>
+        <a class="nav-link" href="areas.html"><i class="bi bi-geo-alt me-2"></i>Areas &amp; data</a>
+        <a class="nav-link active" href="plan.html"><i class="bi bi-truck me-2"></i>Allocation plan</a>
+      </div>
+    </aside>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <main class="flex-grow-1 p-3 p-md-4">
+      <h3 class="mb-3">Allocation plan</h3>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold">Available stock</div>
+        <div class="card-body"><div class="row g-2">
+          <div class="col-6 col-md"><label class="small">Food packs</label><input type="number" min="0" class="form-control" data-s="food"></div>
+          <div class="col-6 col-md"><label class="small">Water (L)</label><input type="number" min="0" class="form-control" data-s="water"></div>
+          <div class="col-6 col-md"><label class="small">Evac. spaces</label><input type="number" min="0" class="form-control" data-s="evac"></div>
+          <div class="col-6 col-md"><label class="small">Med kits</label><input type="number" min="0" class="form-control" data-s="med"></div>
+          <div class="col-6 col-md"><label class="small">Boats</label><input type="number" min="0" class="form-control" data-s="boat"></div>
+        </div></div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md"><div class="card shadow-sm border-start border-4" id="card_food"><div class="card-body py-2">
+          <div class="small text-muted">Food packs</div><div class="fw-bold" id="gap_food"></div><div class="small text-muted" id="need_food"></div>
+        </div></div></div>
+        <div class="col-6 col-md"><div class="card shadow-sm border-start border-4" id="card_water"><div class="card-body py-2">
+          <div class="small text-muted">Water (L)</div><div class="fw-bold" id="gap_water"></div><div class="small text-muted" id="need_water"></div>
+        </div></div></div>
+        <div class="col-6 col-md"><div class="card shadow-sm border-start border-4" id="card_evac"><div class="card-body py-2">
+          <div class="small text-muted">Evac. spaces</div><div class="fw-bold" id="gap_evac"></div><div class="small text-muted" id="need_evac"></div>
+        </div></div></div>
+        <div class="col-6 col-md"><div class="card shadow-sm border-start border-4" id="card_med"><div class="card-body py-2">
+          <div class="small text-muted">Med kits</div><div class="fw-bold" id="gap_med"></div><div class="small text-muted" id="need_med"></div>
+        </div></div></div>
+        <div class="col-6 col-md"><div class="card shadow-sm border-start border-4" id="card_boat"><div class="card-body py-2">
+          <div class="small text-muted">Boats</div><div class="fw-bold" id="gap_boat"></div><div class="small text-muted" id="need_boat"></div>
+        </div></div></div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">Recommended allocation (allocated / need)</span>
+          <span>
+            <button class="btn btn-sm btn-outline-secondary" onclick="print()"><i class="bi bi-printer"></i> Print</button>
+            <button class="btn btn-sm btn-success" id="exp"><i class="bi bi-download"></i> CSV</button>
+          </span>
+        </div>
+        <div class="table-responsive"><table class="table align-middle mb-0">
+          <thead class="table-light"><tr><th>Area</th><th>Risk</th><th>Food packs</th><th>Water (L)</th><th>Evac. spaces</th><th>Med kits</th><th>Boats</th><th>Coverage</th></tr></thead>
+          <tbody id="allocBody"></tbody>
+        </table></div>
+      </div>
+      <p class="small text-muted mt-3">Stock is shared by need × risk, capped at each area's need; leftovers are redistributed. Rainfall and days are set on the Dashboard.</p>
+    </main>
+  </div>
+
+  <!-- ===== ROW TEMPLATES (HTML blueprints that app.js copies and fills with numbers) ===== -->
+  <template id="tplAllocRow"><tr>
+    <td class="fw-semibold" data-f="name"></td><td><span data-f="level"></span></td>
+    <td><span data-f="food_a"></span> <span class="text-muted">/ <span data-f="food_n"></span></span></td>
+    <td><span data-f="water_a"></span> <span class="text-muted">/ <span data-f="water_n"></span></span></td>
+    <td><span data-f="evac_a"></span> <span class="text-muted">/ <span data-f="evac_n"></span></span></td>
+    <td><span data-f="med_a"></span> <span class="text-muted">/ <span data-f="med_n"></span></span></td>
+    <td><span data-f="boat_a"></span> <span class="text-muted">/ <span data-f="boat_n"></span></span></td>
+    <td style="min-width:110px"><div class="progress"><div class="progress-bar" data-f="cov"></div></div></td>
+  </tr></template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
